@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Utility Developer — GUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        oklch(98.5% 0.005 260);
+      --bg-card:   oklch(100% 0 0);
+      --fg:        oklch(18% 0.012 260);
+      --fg-mid:    oklch(42% 0.010 260);
+      --fg-soft:   oklch(62% 0.008 260);
+      --accent:    oklch(52% 0.20 265);
+      --accent-lt: oklch(95% 0.06 265);
+      --border:    oklch(90% 0.006 260);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: oklch(98.5% 0.005 260 / 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 600; font-size: 15px; letter-spacing: -0.01em;
+      text-decoration: none; color: var(--fg);
+    }
+    .nav-logo-badge {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; font-weight: 500; color: #fff;
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px; font-weight: 400; color: var(--fg-mid);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+    .delay-5 { animation-delay: 0.58s; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 120px 48px 80px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 680px; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-lt);
+      padding: 6px 14px; border-radius: 99px;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--fg);
+      margin-bottom: 12px;
+    }
+    h1 strong { font-weight: 600; }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      font-weight: 400;
+      color: var(--fg-mid);
+      margin-bottom: 48px;
+      line-height: 1.5;
+    }
+
+    .hero-cta {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 99px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; font-weight: 500;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--fg); color: var(--bg);
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: var(--fg-mid);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Apple Store SVG badge inline */
+    .appstore-svg { width: 18px; height: 18px; }
+
+    /* ── SECTION ── */
+    section { padding: 96px 48px; }
+    .section-inner { max-width: 960px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--fg-soft); margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 300; letter-spacing: -0.025em; line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    h2 strong { font-weight: 600; }
+    .section-lead {
+      font-size: 17px; color: var(--fg-mid); line-height: 1.65;
+      max-width: 580px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+      margin-top: 56px; align-items: start;
+    }
+    .about-text p {
+      font-size: 16px; color: var(--fg-mid); line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .skill-list {
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .skill-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .skill-item:first-child { border-top: 1px solid var(--border); }
+    .skill-name { font-weight: 500; color: var(--fg); }
+    .skill-tag {
+      font-family: 'DM Mono', monospace; font-size: 11px;
+      color: var(--accent); background: var(--accent-lt);
+      padding: 3px 10px; border-radius: 99px;
+    }
+
+    /* ── APP CARD ── */
+    .apps-section { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .app-card {
+      display: grid; grid-template-columns: auto 1fr; gap: 40px;
+      align-items: start;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      margin-top: 56px;
+    }
+    .app-icon {
+      width: 120px; height: 120px; border-radius: 26px;
+      background: linear-gradient(135deg, oklch(68% 0.18 265), oklch(52% 0.22 300));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .app-icon-inner {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px;
+      padding: 18px;
+    }
+    .tile {
+      width: 20px; height: 20px; border-radius: 4px;
+      background: rgba(255,255,255,0.35);
+    }
+    .tile.empty { background: rgba(255,255,255,0.08); border: 1.5px dashed rgba(255,255,255,0.3); }
+
+    .app-meta { display: flex; flex-direction: column; gap: 0; }
+    .app-name {
+      font-size: 24px; font-weight: 600; letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .app-tagline { font-size: 15px; color: var(--fg-mid); margin-bottom: 20px; }
+
+    .app-badges {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .badge {
+      font-family: 'DM Mono', monospace; font-size: 11px;
+      padding: 4px 12px; border-radius: 99px;
+      background: var(--border); color: var(--fg-mid);
+    }
+    .badge.accent { background: var(--accent-lt); color: var(--accent); }
+
+    .app-features {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      margin-bottom: 28px;
+    }
+    .feature-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; color: var(--fg-mid);
+    }
+    .feature-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0; margin-top: 6px;
+    }
+
+    .app-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* App Store button */
+    .btn-appstore {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--fg); color: var(--bg-card);
+      padding: 12px 22px; border-radius: 12px;
+      text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .btn-appstore:hover { background: var(--accent); transform: translateY(-1px); }
+    .btn-appstore svg { width: 16px; height: 16px; }
+
+    /* Stats row */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+      margin-top: 56px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .stat-item {
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-size: 32px; font-weight: 300; letter-spacing: -0.03em;
+      color: var(--fg); line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-num strong { font-weight: 600; }
+    .stat-label { font-size: 13px; color: var(--fg-soft); }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      margin-top: 56px;
+    }
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      text-decoration: none; color: inherit;
+      transition: all 0.2s;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .contact-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px oklch(52% 0.20 265 / 0.08);
+    }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--accent-lt);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-icon svg { width: 20px; height: 20px; color: var(--accent); }
+    .contact-title { font-size: 16px; font-weight: 600; }
+    .contact-value { font-size: 14px; color: var(--fg-mid); font-family: 'DM Mono', monospace; }
+    .contact-arrow {
+      margin-top: auto; font-size: 13px; color: var(--accent);
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 48px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-left {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; color: var(--fg-soft);
+    }
+    .footer-logo {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; font-weight: 500; color: #fff;
+    }
+    .footer-right { display: flex; gap: 24px; }
+    .footer-right a {
+      font-size: 13px; color: var(--fg-soft);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-right a:hover { color: var(--accent); }
+
+    /* ── DIVIDER LINE ── */
+    .divider {
+      width: 48px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+      margin: 20px 0 32px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      section { padding: 72px 24px; }
+      .hero { padding: 100px 24px 64px; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .app-card { grid-template-columns: 1fr; }
+      .app-icon { width: 96px; height: 96px; border-radius: 22px; }
+      .app-features { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(3) { border-right: 1px solid var(--border); }
+      .stat-item:nth-child(1), .stat-item:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .contact-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
+    }
+
+    /* ── TWEAKS PANEL ── */
+    #tweaks-panel {
+      display: none;
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px; width: 260px;
+      box-shadow: 0 16px 48px oklch(18% 0.012 260 / 0.12);
+    }
+    #tweaks-panel.open { display: block; }
+    .tweaks-title {
+      font-size: 13px; font-weight: 600; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .tweaks-close {
+      background: none; border: none; cursor: pointer;
+      color: var(--fg-soft); font-size: 18px; line-height: 1;
+    }
+    .tweak-row { margin-bottom: 16px; }
+    .tweak-label { font-size: 12px; color: var(--fg-soft); margin-bottom: 6px; display: block; }
+    .tweak-options { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tweak-opt {
+      font-size: 12px; padding: 4px 12px; border-radius: 99px;
+      border: 1px solid var(--border); cursor: pointer;
+      background: none; color: var(--fg-mid);
+      transition: all 0.15s; font-family: 'DM Sans', sans-serif;
+    }
+    .tweak-opt.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-badge">GUD</div>
+    Good Utility Developer
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#apps">Apps</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow fade-up">iOS App Developer</div>
+    <h1 class="fade-up delay-1">
+      <strong>Good Utility</strong><br />Developer
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      Crafting simple, useful apps &amp; games for iOS.<br />
+      Easy to use. Built with care.
+    </p>
+    <div class="hero-cta fade-up delay-3">
+      <a class="btn btn-primary" href="#apps">
+        <svg class="appstore-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+        View Apps
+      </a>
+      <a class="btn btn-ghost" href="#about">About GUD</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label fade-up">About</p>
+    <h2 class="fade-up delay-1"><strong>Making apps</strong> that are<br />easy to love</h2>
+    <div class="divider fade-up delay-2"></div>
+    <div class="about-grid">
+      <div class="about-text fade-up delay-2">
+        <p>
+          Good Utility Developer (GUD) is an independent iOS app studio that creates simple, well-crafted apps — from casual games to everyday utility tools that make life a little easier.
+        </p>
+        <p>
+          GUD believes the best apps don't need to be complicated. Whether it's a fun puzzle game or a handy utility, every app is built with a clear purpose: easy to use, smooth to run, and enjoyable for everyone.
+        </p>
+        <p>
+          Every release is designed with care — clean interfaces, satisfying interactions, and thoughtful features that users actually need.
+        </p>
+      </div>
+      <div class="skill-list fade-up delay-3">
+        <div class="skill-item">
+          <span class="skill-name">iOS Development</span>
+          <span class="skill-tag">Swift / SwiftUI</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">App & Game Design</span>
+          <span class="skill-tag">Puzzle / Utility</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">App Store Publishing</span>
+          <span class="skill-tag">App Store Connect</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">UI / UX Design</span>
+          <span class="skill-tag">Human Interface</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Monetization</span>
+          <span class="skill-tag">IAP · Ads</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Compatibility</span>
+          <span class="skill-tag">iOS 15+ · iPadOS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPS -->
+<section id="apps" class="apps-section">
+  <div class="section-inner">
+    <p class="section-label fade-up">Apps</p>
+    <h2 class="fade-up delay-1"><strong>Published</strong> on the App Store</h2>
+    <p class="section-lead fade-up delay-2">A growing collection of games designed for everyone — available free on iPhone, iPad, and Mac.</p>
+
+    <!-- App Card -->
+    <div class="app-card fade-up delay-3">
+
+      <div class="app-meta">
+        <div class="app-name">Slide Quick</div>
+        <div class="app-tagline">Puzzle Challenge — arrange the picture correctly</div>
+        <div class="app-badges">
+          <span class="badge accent">Free</span>
+          <span class="badge">Puzzle</span>
+          <span class="badge">Ages 4+</span>
+          <span class="badge">iOS 15+</span>
+          <span class="badge">iPadOS</span>
+          <span class="badge">Apple Silicon Mac</span>
+        </div>
+        <div class="app-features">
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <span>Over 1,000 levels with diverse images</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <span>Countdown timer for each level</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <span>Multiple grid sizes: 3×3, 4×4, and more</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <span>Many image categories to explore</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <span>No unlock order — choose freely</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <span>Continuously updated content</span>
+          </div>
+        </div>
+        <div class="app-actions">
+          <a class="btn-appstore" href="https://apps.apple.com/us/app/slide-quick-puzzle-challenge/id6759286419" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+            Download on App Store
+          </a>
+          <a class="btn btn-ghost" href="https://guddeveloper.blogspot.com/2026/03/privacy-policy-slide-quick-puzzle.html" target="_blank" style="font-size:14px; padding: 12px 20px; border-radius: 12px;">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row fade-up delay-4">
+      <div class="stat-item">
+        <div class="stat-num"><strong>1,000</strong>+</div>
+        <div class="stat-label">Levels</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><strong>3</strong></div>
+        <div class="stat-label">Grid Sizes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">iOS <strong>15</strong>+</div>
+        <div class="stat-label">Compatibility</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><strong>Free</strong></div>
+        <div class="stat-label">to Download</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label fade-up">Contact</p>
+    <h2 class="fade-up delay-1"><strong>Get in touch</strong></h2>
+    <p class="section-lead fade-up delay-2">Have a question, feedback, or collaboration idea? Reach out through any of the channels below.</p>
+
+    <div class="contact-grid fade-up delay-3">
+
+      <a class="contact-card" href="https://apps.apple.com/us/developer/uttapon-surinsom/id1056889851" target="_blank">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent)">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+          </svg>
+        </div>
+        <div class="contact-title">App Store Profile</div>
+        <div class="contact-value">Good Utility Developer</div>
+        <div class="contact-arrow">View on App Store <span>→</span></div>
+      </a>
+      <a class="contact-card" href="https://guddeveloper.blogspot.com/2026/03/privacy-policy-slide-quick-puzzle.html" target="_blank">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="contact-title">Privacy Policy</div>
+        <div class="contact-value">Slide Quick — Privacy</div>
+        <div class="contact-arrow">Read policy <span>→</span></div>
+      </a>
+      <div class="contact-card" style="cursor: default;">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <div class="contact-title">Developer</div>
+        <div class="contact-value">Good Utility Developer</div>
+        <div class="contact-arrow" style="color: var(--fg-soft);">© 2026 Good Utility Developer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-logo">GUD</div>
+    <span>© 2026 Good Utility Developer. All rights reserved.</span>
+  </div>
+  <div class="footer-right">
+    <a href="https://jame-develop.github.io" target="_blank">Website</a>
+    <a href="https://apps.apple.com/us/app/slide-quick-puzzle-challenge/id6759286419" target="_blank">App Store</a>
+    <a href="https://guddeveloper.blogspot.com/2026/03/privacy-policy-slide-quick-puzzle.html" target="_blank">Privacy</a>
+  </div>
+</footer>
+
+<!-- TWEAKS PANEL -->
+<div id="tweaks-panel">
+  <div class="tweaks-title">
+    Tweaks
+    <button class="tweaks-close" id="tweaks-close-btn">×</button>
+  </div>
+
+  <div class="tweak-row">
+    <span class="tweak-label">Accent Color</span>
+    <div class="tweak-options">
+      <button class="tweak-opt active" data-accent="265">Blue</button>
+      <button class="tweak-opt" data-accent="160">Green</button>
+      <button class="tweak-opt" data-accent="300">Purple</button>
+      <button class="tweak-opt" data-accent="35">Orange</button>
+    </div>
+  </div>
+
+  <div class="tweak-row">
+    <span class="tweak-label">Background</span>
+    <div class="tweak-options">
+      <button class="tweak-opt active" data-bg="warm">Warm White</button>
+      <button class="tweak-opt" data-bg="cool">Cool White</button>
+      <button class="tweak-opt" data-bg="dark">Dark</button>
+    </div>
+  </div>
+
+  <div class="tweak-row">
+    <span class="tweak-label">Font Style</span>
+    <div class="tweak-options">
+      <button class="tweak-opt active" data-font="dm">DM Sans</button>
+      <button class="tweak-opt" data-font="geo">Geometric</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Tweaks protocol
+  window.addEventListener('message', (e) => {
+    if (e.data?.type === '__activate_edit_mode') {
+      document.getElementById('tweaks-panel').classList.add('open');
+    }
+    if (e.data?.type === '__deactivate_edit_mode') {
+      document.getElementById('tweaks-panel').classList.remove('open');
+    }
+  });
+  window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+  document.getElementById('tweaks-close-btn').addEventListener('click', () => {
+    document.getElementById('tweaks-panel').classList.remove('open');
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  });
+
+  // Accent color
+  document.querySelectorAll('[data-accent]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const hue = btn.dataset.accent;
+      document.documentElement.style.setProperty('--accent', `oklch(52% 0.20 ${hue})`);
+      document.documentElement.style.setProperty('--accent-lt', `oklch(95% 0.06 ${hue})`);
+      document.querySelectorAll('[data-accent]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Background
+  const bgs = {
+    warm: ['oklch(98.5% 0.005 60)', 'oklch(100% 0 0)', 'oklch(18% 0.012 260)'],
+    cool: ['oklch(98.5% 0.005 260)', 'oklch(100% 0 0)', 'oklch(18% 0.012 260)'],
+    dark: ['oklch(14% 0.010 260)', 'oklch(18% 0.012 260)', 'oklch(92% 0.006 260)'],
+  };
+  document.querySelectorAll('[data-bg]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.bg;
+      const [bg, card, fg] = bgs[key];
+      document.documentElement.style.setProperty('--bg', bg);
+      document.documentElement.style.setProperty('--bg-card', card);
+      document.documentElement.style.setProperty('--fg', fg);
+      if (key === 'dark') {
+        document.documentElement.style.setProperty('--fg-mid', 'oklch(70% 0.008 260)');
+        document.documentElement.style.setProperty('--fg-soft', 'oklch(50% 0.006 260)');
+        document.documentElement.style.setProperty('--border', 'oklch(26% 0.010 260)');
+      } else {
+        document.documentElement.style.setProperty('--fg-mid', 'oklch(42% 0.010 260)');
+        document.documentElement.style.setProperty('--fg-soft', 'oklch(62% 0.008 260)');
+        document.documentElement.style.setProperty('--border', 'oklch(90% 0.006 260)');
+      }
+      document.querySelectorAll('[data-bg]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Font
+  const fontMap = {
+    dm: "'DM Sans', sans-serif",
+    geo: "'Futura', 'Century Gothic', 'Trebuchet MS', sans-serif",
+  };
+  document.querySelectorAll('[data-font]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.body.style.fontFamily = fontMap[btn.dataset.font];
+      document.querySelectorAll('[data-font]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Scroll-triggered fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
